@@ -1,0 +1,15 @@
+# .gitignore
+
+# Python temporary files (Junk)
+__pycache__/
+*.py[cod]
+
+# Database (NEVER upload your users' data!)
+instance/
+*.db
+*.sqlite3
+
+# Environment variables (Secrets)
+.env
+venv/
+.venv/

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="text-center">
+        <h1>Welcome Back, {{ current_user.username }}!</h1>
+        <p class="lead">Here are your secure notes.</p>
+    </div>
+
+    <div class="card p-4 my-4 shadow-sm">
+        <form method="POST">
+            <div class="input-group">
+                <input type="text" name="content" class="form-control" placeholder="What's on your mind?" required>
+                <button type="submit" class="btn btn-primary">Add Note</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="row">
+        {% for note in notes %}
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <p class="card-text">{{ note.text }}</p>
+                    <small class="text-muted">By {{ note.author.username }}</small>
+                </div>
+                <div class="card-footer bg-white border-top-0">
+                    <a href="{{ url_for('update', id=note.id) }}" class="btn btn-sm btn-outline-warning">Edit</a>
+                    <a href="{{ url_for('delete', id=note.id) }}" class="btn btn-sm btn-outline-danger">Delete</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}
